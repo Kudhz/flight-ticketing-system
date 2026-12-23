@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Flight Banner — Design Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #212529;
+    --muted: #6c757d;
+    --line: #dee2e6;
+    --bg: #f1f3f5;
+    --green: #20a53a;
+    --green-dark: #19872e;
+    --green-soft: #e8f7eb;
+    --red: #dc3545;
+    --amber: #d97706;
+    --font: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 28px 64px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-head { max-width: 1180px; margin: 0 auto 28px; }
+  .page-head h1 { margin: 0 0 6px; font-size: 1.5rem; letter-spacing: -0.02em; }
+  .page-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .grid { display: grid; gap: 26px; max-width: 1180px; margin: 0 auto; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgb(0 0 0 / 4%); }
+  .card-head { display: flex; align-items: baseline; gap: 10px; padding: 14px 18px; border-bottom: 1px solid var(--line); background: #fbfcfb; }
+  .card-head .tag { font-family: var(--mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; color: var(--green-dark); background: var(--green-soft); border: 1px solid #b7e6c1; border-radius: 999px; padding: 3px 9px; }
+  .card-head h2 { margin: 0; font-size: 0.95rem; font-weight: 700; }
+  .card-head small { color: var(--muted); font-size: 0.78rem; }
+  .stage { padding: 22px; background: #f8f9fa; }
+  .stage.dark { background: #14181b; }
+
+  /* shared banner skeleton */
+  .banner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 18px; padding: 18px 20px; border-radius: 16px; }
+  .bp { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding-right: 18px; border-right: 1px dashed rgb(0 0 0 / 14%); }
+  .bp-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .airline { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.13em; }
+  .pill { padding: 4px 10px; border-radius: 999px; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.09em; }
+  .legs { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .leg { display: flex; flex-direction: column; gap: 4px; }
+  .leg.dest { align-items: flex-end; text-align: right; }
+  .cap { font-size: 0.58rem; font-weight: 750; letter-spacing: 0.14em; }
+  .code { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .city { font-size: 1rem; font-weight: 700; }
+  .route { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 6px; min-width: 90px; }
+  .track { display: flex; align-items: center; width: 100%; gap: 6px; }
+  .node { width: 7px; height: 7px; border-radius: 50%; }
+  .dash { flex: 1; height: 1px; border-top: 1.5px dashed; }
+  .plane { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; }
+  .plane svg { width: 17px; height: 17px; }
+  .ac { font-size: 0.56rem; font-weight: 750; letter-spacing: 0.12em; text-align: center; }
+  .meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 10px 12px; border-radius: 10px; }
+  .meta div { display: grid; gap: 2px; min-width: 0; }
+  .meta span { font-size: 0.55rem; font-weight: 750; letter-spacing: 0.1em; }
+  .meta strong { font-size: 0.74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap-side { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .cap-sum { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .cap-label { font-size: 0.6rem; font-weight: 750; letter-spacing: 0.12em; }
+  .cap-num { display: flex; align-items: baseline; gap: 7px; }
+  .cap-num strong { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .cap-num span { font-size: 0.78rem; }
+  .cap-avail { text-align: right; display: grid; gap: 2px; }
+  .cap-avail strong { font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+  .cap-avail span { font-size: 0.58rem; font-weight: 750; letter-spacing: 0.1em; }
+  .bar { height: 6px; border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; }
+  .deck { display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 16px 10px 10px 16px; }
+  .nose { align-self: stretch; display: flex; align-items: center; justify-content: center; padding: 2px 6px 2px 2px; border-right: 1px dashed; font-size: 0.52rem; font-weight: 800; letter-spacing: 0.14em; writing-mode: vertical-rl; transform: rotate(180deg); }
+  .seats { flex: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+  .seat { display: inline-flex; align-items: center; justify-content: center; height: 24px; border-radius: 5px; font-size: 0.6rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; justify-content: flex-end; gap: 14px; flex-wrap: wrap; font-size: 0.68rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 3px; }
+
+  /* ---------- V1 · Boarding Pass (current, refined) ---------- */
+  .v1 { background: linear-gradient(125deg, #fff 0%, #f5fcf6 58%, #eaf8ed 100%); border: 1px solid #b7e6c1; box-shadow: 0 8px 22px rgb(32 165 58 / 12%); }
+  .v1 .airline { background: rgb(32 165 58 / 12%); border: 1px solid rgb(32 165 58 / 38%); color: var(--green-dark); }
+  .v1 .pill.open { background: #d1e7dd; border: 1px solid #a3cfbb; color: #0f5132; }
+  .v1 .cap, .v1 .ac, .v1 .meta span, .v1 .cap-label, .v1 .cap-avail span, .v1 .nose, .v1 .legend { color: var(--muted); }
+  .v1 .code, .v1 .city, .v1 .meta strong, .v1 .cap-num strong, .v1 .cap-avail strong { color: var(--ink); }
+  .v1 .node { background: var(--green); box-shadow: 0 0 0 3px rgb(32 165 58 / 20%); }
+  .v1 .dash { border-color: #a7e3b3; }
+  .v1 .plane { background: var(--green-soft); border: 1px solid #86efac; color: var(--green); }
+  .v1 .meta, .v1 .deck { background: rgb(248 249 250 / 70%); border: 1px solid var(--line); }
+  .v1 .nose { border-color: #ced4da; }
+  .v1 .bar { background: #e9ecef; }
+  .v1 .bar i { background: linear-gradient(90deg, var(--green), var(--green-dark)); }
+  .v1 .seat.free { background: #fff; border: 1px solid #ced4da; color: var(--muted); }
+  .v1 .seat.occ { background: linear-gradient(135deg, var(--green), var(--green-dark)); border: 1px solid var(--green-dark); color: #fff; }
+  .v1 .seat.chk { background: linear-gradient(135deg, #10b981, #059669); border: 1px solid #059669; color: #fff; }
+  .v1 .dot.free { background: #fff; border: 1px solid #ced4da; }
+  .v1 .dot.occ { background: var(--green); }
+  .v1 .dot.chk { background: #10b981; }
+
+  /* ---------- V2 · Dark Cockpit ---------- */
+  .v2 { background: radial-gradient(circle 19rem at 90% -8%, rgb(32 165 58 / 24%), transparent 70%), linear-gradient(125deg, #1d2125, #212529 55%, #16291c); border: 1px solid rgb(32 165 58 / 36%); color: #e7efe9; box-shadow: 0 10px 28px -6px rgb(0 0 0 / 48%); }
+  .v2 .bp { border-color: rgb(255 255 255 / 14%); }
+  .v2 .airline { background: rgb(32 165 58 / 18%); border: 1px solid rgb(74 222 128 / 42%); color: #4ade80; }
+  .v2 .pill.open { background: rgb(16 185 129 / 20%); border: 1px solid rgb(52 211 153 / 40%); color: #6ee7b7; }
+  .v2 .cap, .v2 .ac, .v2 .meta span, .v2 .cap-label, .v2 .cap-avail span, .v2 .nose, .v2 .legend { color: #9cb0a3; }
+  .v2 .code, .v2 .city, .v2 .meta strong, .v2 .cap-num strong, .v2 .cap-avail strong { color: #f1f5f9; }
+  .v2 .node { background: #4ade80; box-shadow: 0 0 0 3px rgb(74 222 128 / 25%); }
+  .v2 .dash { border-color: rgb(74 222 128 / 42%); }
+  .v2 .plane { background: rgb(32 165 58 / 18%); border: 1px solid rgb(74 222 128 / 42%); color: #4ade80; }
+  .v2 .meta, .v2 .deck { background: rgb(26 29 32 / 60%); border: 1px solid rgb(255 255 255 / 12%); }
+  .v2 .nose { border-color: rgb(255 255 255 / 18%); }
+  .v2 .bar { background: rgb(255 255 255 / 12%); }
+  .v2 .bar i { background: linear-gradient(90deg, #20a53a, #4ade80); }
+  .v2 .seat.free { background: rgb(33 37 41 / 60%); border: 1px solid #495057; color: #adb5bd; }
+  .v2 .seat.occ { background: linear-gradient(135deg, #20a53a, #19872e); border: 1px solid #4ade80; color: #fff; }
+  .v2 .seat.chk { background: linear-gradient(135deg, #10b981, #059669); border: 1px solid #6ee7b7; color: #fff; }
+  .v2 .dot.free { background: rgb(33 37 41 / 60%); border: 1px solid #495057; }
+  .v2 .dot.occ { background: #20a53a; }
+  .v2 .dot.chk { background: #10b981; }
+
+  /* ---------- V3 · Ticket Stub ---------- */
+  .v3 { position: relative; background: #fffdf7; border: 1px solid #e8e2d2; color: #2b2a26; box-shadow: 0 8px 22px rgb(120 100 60 / 12%); }
+  .v3::before, .v3::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; border-radius: 50%; background: #f8f9fa; border: 1px solid #e8e2d2; transform: translateY(-50%); }
+  .v3::before { left: -12px; }
+  .v3::after { right: -12px; }
+  .v3 .bp { border-right: 2px dashed #e0d8c4; }
+  .v3 .airline { background: #fdf3d8; border: 1px solid #ecd9a4; color: #8a6a12; }
+  .v3 .pill.open { background: #e6f4e8; border: 1px solid #b9dfc0; color: #1c6b2c; }
+  .v3 .cap, .v3 .ac, .v3 .meta span, .v3 .cap-label, .v3 .cap-avail span, .v3 .nose, .v3 .legend { color: #8b8578; }
+  .v3 .code, .v3 .city, .v3 .meta strong, .v3 .cap-num strong, .v3 .cap-avail strong { color: #2b2a26; }
+  .v3 .code { font-family: var(--mono); letter-spacing: -0.02em; }
+  .v3 .node { background: #b08a2e; box-shadow: 0 0 0 3px rgb(176 138 46 / 20%); }
+  .v3 .dash { border-color: #d9cba6; }
+  .v3 .plane { background: #fdf3d8; border: 1px solid #ecd9a4; color: #8a6a12; }
+  .v3 .meta, .v3 .deck { background: #faf6ec; border: 1px solid #ece4d2; }
+  .v3 .nose { border-color: #e0d8c4; }
+  .v3 .bar { background: #ece4d2; }
+  .v3 .bar i { background: linear-gradient(90deg, #b08a2e, #8a6a12); }
+  .v3 .seat.free { background: #fff; border: 1px solid #ddd4c0; color: #a49c8b; }
+  .v3 .seat.occ { background: #b08a2e; border: 1px solid #8a6a12; color: #fff; }
+  .v3 .seat.chk { background: #1c6b2c; border: 1px solid #14521f; color: #fff; }
+  .v3 .dot.free { background: #fff; border: 1px solid #ddd4c0; }
+  .v3 .dot.occ { background: #b08a2e; }
+  .v3 .dot.chk { background: #1c6b2c; }
+
+  /* ---------- V4 · Glass / Soft ---------- */
+  .v4 { background: linear-gradient(135deg, #eef7ff 0%, #f4f0ff 50%, #eafaf1 100%); border: 1px solid rgb(255 255 255 / 70%); color: #1f2937; box-shadow: 0 12px 30px rgb(80 100 160 / 14%); }
+  .v4 .bp { border-color: rgb(31 41 55 / 12%); }
+  .v4 .airline { background: rgb(255 255 255 / 70%); border: 1px solid rgb(99 102 241 / 30%); color: #4f46e5; backdrop-filter: blur(6px); }
+  .v4 .pill.open { background: rgb(255 255 255 / 70%); border: 1px solid rgb(16 185 129 / 35%); color: #047857; }
+  .v4 .cap, .v4 .ac, .v4 .meta span, .v4 .cap-label, .v4 .cap-avail span, .v4 .nose, .v4 .legend { color: #64748b; }
+  .v4 .code, .v4 .city, .v4 .meta strong, .v4 .cap-num strong, .v4 .cap-avail strong { color: #0f172a; }
+  .v4 .node { background: #6366f1; box-shadow: 0 0 0 3px rgb(99 102 241 / 20%); }
+  .v4 .dash { border-color: rgb(99 102 241 / 35%); }
+  .v4 .plane { background: rgb(255 255 255 / 75%); border: 1px solid rgb(99 102 241 / 30%); color: #4f46e5; }
+  .v4 .meta, .v4 .deck { background: rgb(255 255 255 / 55%); border: 1px solid rgb(255 255 255 / 80%); backdrop-filter: blur(8px); }
+  .v4 .nose { border-color: rgb(31 41 55 / 15%); }
+  .v4 .bar { background: rgb(255 255 255 / 70%); }
+  .v4 .bar i { background: linear-gradient(90deg, #6366f1, #10b981); }
+  .v4 .seat.free { background: rgb(255 255 255 / 70%); border: 1px solid rgb(31 41 55 / 15%); color: #94a3b8; }
+  .v4 .seat.occ { background: linear-gradient(135deg, #6366f1, #4f46e5); border: 1px solid #4338ca; color: #fff; }
+  .v4 .seat.chk { background: linear-gradient(135deg, #10b981, #059669); border: 1px solid #047857; color: #fff; }
+  .v4 .dot.free { background: #fff; border: 1px solid #cbd5e1; }
+  .v4 .dot.occ { background: #6366f1; }
+  .v4 .dot.chk { background: #10b981; }
+
+  /* ---------- V5 · Compact Ops Strip ---------- */
+  .v5 { display: block; padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 12px; box-shadow: 0 1px 2px rgb(0 0 0 / 5%); }
+  .v5-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .v5-route { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; }
+  .v5-route .arrow { color: var(--green); }
+  .v5-route small { font-size: 0.7rem; font-weight: 600; color: var(--muted); }
+  .v5-sep { width: 1px; height: 26px; background: var(--line); }
+  .v5-stat { display: grid; gap: 1px; }
+  .v5-stat span { font-size: 0.55rem; font-weight: 750; letter-spacing: 0.1em; color: var(--muted); }
+  .v5-stat strong { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .v5-stat strong.ok { color: var(--green-dark); }
+  .v5-stat strong.warn { color: var(--amber); }
+  .v5-bar { flex: 1; min-width: 120px; height: 8px; border-radius: 999px; background: #e9ecef; overflow: hidden; }
+  .v5-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), #4ade80); }
+  .v5-seats { display: flex; gap: 4px; }
+  .v5-seats .seat { width: 20px; height: 20px; border-radius: 4px; font-size: 0.55rem; }
+  .v5-seats .seat.free { background: #f1f3f5; border: 1px solid #dee2e6; color: #adb5bd; }
+  .v5-seats .seat.occ { background: var(--green); border: 1px solid var(--green-dark); color: #fff; }
+  .v5-seats .seat.chk { background: #10b981; border: 1px solid #059669; color: #fff; }
+  .v5 .pill.open { background: var(--green-soft); border: 1px solid #b7e6c1; color: var(--green-dark); }
+  .v5 .airline { background: #f1f3f5; border: 1px solid var(--line); color: var(--muted); }
+
+  /* ---------- V6 · Split Hero ---------- */
+  .v6 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 0; padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid #1b3b52; background: linear-gradient(120deg, #0b192c, #112d46 58%, #0f4452); color: #f8f9fa; box-shadow: 0 12px 30px rgb(11 25 44 / 30%); }
+  .v6-left { padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; }
+  .v6-right { padding: 20px 18px; background: rgb(6 15 28 / 45%); border-left: 1px dashed rgb(255 255 255 / 18%); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .v6 .airline { background: rgb(45 212 191 / 16%); border: 1px solid rgb(45 212 191 / 40%); color: #5eead4; }
+  .v6 .pill.open { background: rgb(16 185 129 / 20%); border: 1px solid rgb(52 211 153 / 40%); color: #6ee7b7; }
+  .v6 .cap, .v6 .ac, .v6 .meta span, .v6 .cap-label, .v6 .cap-avail span, .v6 .nose, .v6 .legend { color: #a9bcc7; }
+  .v6 .code, .v6 .city, .v6 .meta strong, .v6 .cap-num strong, .v6 .cap-avail strong { color: #fff; }
+  .v6 .node { background: #2dd4bf; box-shadow: 0 0 0 3px rgb(45 212 191 / 25%); }
+  .v6 .dash { border-color: rgb(45 212 191 / 45%); }
+  .v6 .plane { background: rgb(45 212 191 / 16%); border: 1px solid rgb(45 212 191 / 40%); color: #5eead4; }
+  .v6 .meta { background: rgb(6 15 28 / 40%); border: 1px solid rgb(255 255 255 / 10%); }
+  .v6 .deck { background: rgb(6 15 28 / 40%); border: 1px solid rgb(255 255 255 / 12%); }
+  .v6 .nose { border-color: rgb(255 255 255 / 18%); }
+  .v6 .bar { background: rgb(255 255 255 / 14%); }
+  .v6 .bar i { background: linear-gradient(90deg, #2dd4bf, #38bdf8); }
+  .v6 .seat.free { background: rgb(255 255 255 / 7%); border: 1px solid rgb(255 255 255 / 22%); color: rgb(255 255 255 / 55%); }
+  .v6 .seat.occ { background: linear-gradient(135deg, #0d9488, #0f766e); border: 1px solid #2dd4bf; color: #fff; }
+  .v6 .seat.chk { background: linear-gradient(135deg, #10b981, #059669); border: 1px solid #6ee7b7; color: #fff; }
+  .v6 .dot.free { background: rgb(255 255 255 / 8%); border: 1px solid rgb(255 255 255 / 38%); }
+  .v6 .dot.occ { background: #0d9488; }
+  .v6 .dot.chk { background: #10b981; }
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>Flight Banner — 6 Design Explorations</h1>
+  <p>Varian visual untuk banner dispatch. Data contoh: 9/12 terisi, 3 kosong, 1 infant.</p>
+</div>
+
+<div class="grid">
+
+  <!-- V1 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V1</span><h2>Boarding Pass — refined</h2><small>versi sekarang, dirapikan</small></div>
+    <div class="stage">
+      <div class="banner v1">
+        <div class="bp">
+          <div class="bp-top"><span class="airline">SUSI AIR • PERINTIS DISPATCH</span><span class="pill open">3 SEAT AVAILABLE</span></div>
+          <div class="legs">
+            <div class="leg"><span class="cap">ORIGIN</span><span class="code">MNA</span><span class="city">Melonguane</span></div>
+            <div class="route"><div class="track"><span class="node"></span><span class="dash"></span><span class="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M16 6l6 6-6 6"/></svg></span><span class="dash"></span><span class="node"></span></div><span class="ac">CESSNA 208B GRAND CARAVAN</span></div>
+            <div class="leg dest"><span class="cap">DESTINATION</span><span class="code">MDC</span><span class="city">Manado</span></div>
+          </div>
+          <div class="meta"><div><span>TANGGAL TERBANG</span><strong>29 Nov 2026</strong></div><div><span>HARI OPERASIONAL</span><strong>Minggu</strong></div><div><span>LOAD FACTOR</span><strong>75% (9/12)</strong></div><div><span>INFANT</span><strong>1 Bayi</strong></div></div>
+        </div>
+        <div class="cap-side">
+          <div class="cap-sum"><div><span class="cap-label">KABIN (12 SEAT)</span><div class="cap-num"><strong>9</strong><span>terisi</span><span>/</span><strong style="color:var(--green)">3</strong><span>kosong</span></div></div><div class="cap-avail"><strong>3 / 12</strong><span>TERSEDIA</span></div></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="deck"><div class="nose">COCKPIT</div><div class="seats" id="s1"></div></div>
+          <div class="legend"><span><i class="dot free"></i>Kosong (3)</span><span><i class="dot occ"></i>Terisi (8)</span><span><i class="dot chk"></i>Check-in (1)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V2 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V2</span><h2>Dark Cockpit</h2><small>tema gelap penuh, kontras tinggi</small></div>
+    <div class="stage dark">
+      <div class="banner v2">
+        <div class="bp">
+          <div class="bp-top"><span class="airline">SUSI AIR • PERINTIS DISPATCH</span><span class="pill open">3 SEAT AVAILABLE</span></div>
+          <div class="legs">
+            <div class="leg"><span class="cap">ORIGIN</span><span class="code">MNA</span><span class="city">Melonguane</span></div>
+            <div class="route"><div class="track"><span class="node"></span><span class="dash"></span><span class="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M16 6l6 6-6 6"/></svg></span><span class="dash"></span><span class="node"></span></div><span class="ac">CESSNA 208B GRAND CARAVAN</span></div>
+            <div class="leg dest"><span class="cap">DESTINATION</span><span class="code">MDC</span><span class="city">Manado</span></div>
+          </div>
+          <div class="meta"><div><span>TANGGAL TERBANG</span><strong>29 Nov 2026</strong></div><div><span>HARI OPERASIONAL</span><strong>Minggu</strong></div><div><span>LOAD FACTOR</span><strong>75% (9/12)</strong></div><div><span>INFANT</span><strong>1 Bayi</strong></div></div>
+        </div>
+        <div class="cap-side">
+          <div class="cap-sum"><div><span class="cap-label">KABIN (12 SEAT)</span><div class="cap-num"><strong>9</strong><span>terisi</span><span>/</span><strong style="color:#4ade80">3</strong><span>kosong</span></div></div><div class="cap-avail"><strong>3 / 12</strong><span>TERSEDIA</span></div></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="deck"><div class="nose">COCKPIT</div><div class="seats" id="s2"></div></div>
+          <div class="legend"><span><i class="dot free"></i>Kosong (3)</span><span><i class="dot occ"></i>Terisi (8)</span><span><i class="dot chk"></i>Check-in (1)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V3 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V3</span><h2>Ticket Stub</h2><small>kertas tiket, sobekan perforasi, mono</small></div>
+    <div class="stage">
+      <div class="banner v3">
+        <div class="bp">
+          <div class="bp-top"><span class="airline">SUSI AIR • PERINTIS DISPATCH</span><span class="pill open">3 SEAT AVAILABLE</span></div>
+          <div class="legs">
+            <div class="leg"><span class="cap">ORIGIN</span><span class="code">MNA</span><span class="city">Melonguane</span></div>
+            <div class="route"><div class="track"><span class="node"></span><span class="dash"></span><span class="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M16 6l6 6-6 6"/></svg></span><span class="dash"></span><span class="node"></span></div><span class="ac">CESSNA 208B GRAND CARAVAN</span></div>
+            <div class="leg dest"><span class="cap">DESTINATION</span><span class="code">MDC</span><span class="city">Manado</span></div>
+          </div>
+          <div class="meta"><div><span>TANGGAL TERBANG</span><strong>29 Nov 2026</strong></div><div><span>HARI OPERASIONAL</span><strong>Minggu</strong></div><div><span>LOAD FACTOR</span><strong>75% (9/12)</strong></div><div><span>INFANT</span><strong>1 Bayi</strong></div></div>
+        </div>
+        <div class="cap-side">
+          <div class="cap-sum"><div><span class="cap-label">KABIN (12 SEAT)</span><div class="cap-num"><strong>9</strong><span>terisi</span><span>/</span><strong style="color:#8a6a12">3</strong><span>kosong</span></div></div><div class="cap-avail"><strong>3 / 12</strong><span>TERSEDIA</span></div></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="deck"><div class="nose">COCKPIT</div><div class="seats" id="s3"></div></div>
+          <div class="legend"><span><i class="dot free"></i>Kosong (3)</span><span><i class="dot occ"></i>Terisi (8)</span><span><i class="dot chk"></i>Check-in (1)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V4 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V4</span><h2>Glass / Soft</h2><small>gradien lembut, kaca buram, indigo</small></div>
+    <div class="stage">
+      <div class="banner v4">
+        <div class="bp">
+          <div class="bp-top"><span class="airline">SUSI AIR • PERINTIS DISPATCH</span><span class="pill open">3 SEAT AVAILABLE</span></div>
+          <div class="legs">
+            <div class="leg"><span class="cap">ORIGIN</span><span class="code">MNA</span><span class="city">Melonguane</span></div>
+            <div class="route"><div class="track"><span class="node"></span><span class="dash"></span><span class="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M16 6l6 6-6 6"/></svg></span><span class="dash"></span><span class="node"></span></div><span class="ac">CESSNA 208B GRAND CARAVAN</span></div>
+            <div class="leg dest"><span class="cap">DESTINATION</span><span class="code">MDC</span><span class="city">Manado</span></div>
+          </div>
+          <div class="meta"><div><span>TANGGAL TERBANG</span><strong>29 Nov 2026</strong></div><div><span>HARI OPERASIONAL</span><strong>Minggu</strong></div><div><span>LOAD FACTOR</span><strong>75% (9/12)</strong></div><div><span>INFANT</span><strong>1 Bayi</strong></div></div>
+        </div>
+        <div class="cap-side">
+          <div class="cap-sum"><div><span class="cap-label">KABIN (12 SEAT)</span><div class="cap-num"><strong>9</strong><span>terisi</span><span>/</span><strong style="color:#4f46e5">3</strong><span>kosong</span></div></div><div class="cap-avail"><strong>3 / 12</strong><span>TERSEDIA</span></div></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="deck"><div class="nose">COCKPIT</div><div class="seats" id="s4"></div></div>
+          <div class="legend"><span><i class="dot free"></i>Kosong (3)</span><span><i class="dot occ"></i>Terisi (8)</span><span><i class="dot chk"></i>Check-in (1)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V5 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V5</span><h2>Compact Ops Strip</h2><small>satu baris, hemat tinggi layar</small></div>
+    <div class="stage">
+      <div class="v5">
+        <div class="v5-row">
+          <span class="airline">SUSI AIR</span>
+          <div class="v5-route">MNA <span class="arrow">→</span> MDC <small>Melonguane – Manado</small></div>
+          <span class="pill open">3 SEAT AVAILABLE</span>
+          <span class="v5-sep"></span>
+          <div class="v5-stat"><span>TERISI</span><strong>9 / 12</strong></div>
+          <div class="v5-stat"><span>KOSONG</span><strong class="ok">3</strong></div>
+          <div class="v5-stat"><span>INFANT</span><strong class="warn">1</strong></div>
+          <div class="v5-bar"><i style="width:75%"></i></div>
+          <div class="v5-seats" id="s5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- V6 -->
+  <div class="card">
+    <div class="card-head"><span class="tag">V6</span><h2>Split Hero</h2><small>hero navy + panel kapasitas terpisah</small></div>
+    <div class="stage">
+      <div class="v6">
+        <div class="v6-left">
+          <div class="bp-top"><span class="airline">SUSI AIR • PERINTIS DISPATCH</span><span class="pill open">3 SEAT AVAILABLE</span></div>
+          <div class="legs">
+            <div class="leg"><span class="cap">ORIGIN</span><span class="code">MNA</span><span class="city">Melonguane</span></div>
+            <div class="route"><div class="track"><span class="node"></span><span class="dash"></span><span class="plane"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20M16 6l6 6-6 6"/></svg></span><span class="dash"></span><span class="node"></span></div><span class="ac">CESSNA 208B GRAND CARAVAN</span></div>
+            <div class="leg dest"><span class="cap">DESTINATION</span><span class="code">MDC</span><span class="city">Manado</span></div>
+          </div>
+          <div class="meta"><div><span>TANGGAL TERBANG</span><strong>29 Nov 2026</strong></div><div><span>HARI OPERASIONAL</span><strong>Minggu</strong></div><div><span>LOAD FACTOR</span><strong>75% (9/12)</strong></div><div><span>INFANT</span><strong>1 Bayi</strong></div></div>
+        </div>
+        <div class="v6-right">
+          <div class="cap-sum"><div><span class="cap-label">KABIN (12 SEAT)</span><div class="cap-num"><strong>9</strong><span>terisi</span><span>/</span><strong style="color:#5eead4">3</strong><span>kosong</span></div></div></div>
+          <div class="bar"><i style="width:75%"></i></div>
+          <div class="deck"><div class="nose">COCKPIT</div><div class="seats" id="s6"></div></div>
+          <div class="legend"><span><i class="dot free"></i>Kosong (3)</span><span><i class="dot occ"></i>Terisi (8)</span><span><i class="dot chk"></i>Check-in (1)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const occupied = new Set([1, 2, 3, 4, 5, 6, 7, 8]);
+  const checkedIn = new Set([3]);
+  for (const id of ["s1", "s2", "s3", "s4", "s6"]) {
+    const el = document.getElementById(id);
+    for (let n = 1; n <= 12; n++) {
+      const s = document.createElement("span");
+      s.className = "seat " + (checkedIn.has(n) ? "chk" : occupied.has(n) ? "occ" : "free");
+      s.textContent = checkedIn.has(n) ? "✓" : String(n).padStart(2, "0");
+      el.appendChild(s);
+    }
+  }
+  const s5 = document.getElementById("s5");
+  for (let n = 1; n <= 12; n++) {
+    const s = document.createElement("span");
+    s.className = "seat " + (checkedIn.has(n) ? "chk" : occupied.has(n) ? "occ" : "free");
+    s.textContent = checkedIn.has(n) ? "✓" : String(n).padStart(2, "0");
+    s5.appendChild(s);
+  }
+</script>
+</body>
+</html>

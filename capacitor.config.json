@@ -1,0 +1,18 @@
+{
+  "appId": "com.susiairmna.ticketing",
+  "appName": "Susi Air MNA",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#114626",
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

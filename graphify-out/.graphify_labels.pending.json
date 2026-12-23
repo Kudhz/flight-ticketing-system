@@ -1,0 +1,17 @@
+{
+  "4": "package.json",
+  "37": "with",
+  "38": "dependencies",
+  "39": "ExampleInstrumentedTest.java",
+  "40": "scripts",
+  "41": "gradlew",
+  "42": "MainActivity.java",
+  "43": "@capacitor/android@^8.6.3",
+  "44": "@emotion/react@^11.14.0",
+  "45": "app/build.gradle",
+  "46": "capacitor.build.gradle",
+  "47": "android/build.gradle",
+  "48": "capacitor.settings.gradle",
+  "49": "settings.gradle",
+  "50": "variables.gradle"
+}

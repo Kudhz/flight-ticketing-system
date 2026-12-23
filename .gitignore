@@ -29,3 +29,5 @@ flight-pdf/
 *.njsproj
 *.sln
 *.sw?
+
+dist-apk/
